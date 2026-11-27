@@ -1,0 +1,515 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const steps = [
+  {
+    title: "Introduce yourself",
+    description: "Tell us about your Linux system, hardware configuration and gaming experience.",
+  },
+  {
+    title: "Receive testing instructions",
+    description: "We will provide a standardized testing procedure appropriate for your configuration.",
+  },
+  {
+    title: "Conduct compatibility testing",
+    description: "Document what works, what fails and any unexpected behavior during testing.",
+  },
+  {
+    title: "Submit your findings",
+    description: "Help expand our documented compatibility knowledge base with reproducible research results.",
+  },
+];
+---
+
+<BaseLayout
+  title="Volunteer | Linux Mod Lab"
+  description="Join Linux Mod Lab as a volunteer tester and help advance Linux game modification compatibility research."
+>
+  <section class="section">
+    <div class="container volunteer-page">
+
+      <span class="eyebrow">COMMUNITY RESEARCH</span>
+
+      <h1>Help Shape the Future of Linux Game Modding</h1>
+
+      <p class="intro">
+        Linux Mod Lab is recruiting volunteer testers to help
+        investigate game modification compatibility across Linux
+        distributions, hardware configurations and software
+        environments.
+      </p>
+
+      <p class="highlight recruitment-pulse">
+        No programming experience required!
+      </p>
+
+      <div class="volunteer-card">
+        <span class="eyebrow">INITIAL RESEARCH PROJECT</span>
+
+        <h2>GTA V Legacy / LSPDFR</h2>
+
+        <p>
+          Help us investigate runtime stability, scanner audio
+          behavior and mod compatibility under Linux.
+        </p>
+
+        <div class="recruitment-stats">
+          <div>
+            <strong>1</strong>
+            <span>Distribution assessed</span>
+          </div>
+          <div>
+            <strong class="blue">7+</strong>
+            <span>Additional distributions sought</span>
+          </div>
+        </div>
+
+        <a class="text-link" href="/projects/gta-v-lspdfr/">
+          Explore the research project &rarr;
+        </a>
+      </div>
+
+      <section class="volunteer-section">
+        <h2>Who We're Looking For</h2>
+
+        <ul class="requirements">
+          <li>Linux gamers and mod enthusiasts</li>
+          <li>AMD, NVIDIA and Intel hardware users</li>
+          <li>Users of any Linux distribution</li>
+          <li>Experienced developers and troubleshooters</li>
+          <li>New and experienced Linux users</li>
+        </ul>
+
+        <p>
+          Whether you are an experienced Linux administrator
+          or someone who simply enjoys gaming, your
+          observations can contribute to our research.
+        </p>
+      </section>
+
+      <section class="volunteer-section">
+        <h2>Participate at Your Own Pace</h2>
+
+        <p>
+          Linux Mod Lab is a passion project built around
+          curiosity, experimentation and a shared enjoyment
+          of Linux gaming and modding.
+        </p>
+
+        <p>
+          There are no deadlines, required hours or minimum
+          participation commitments. Contribute whenever
+          you have the time and interest. Family, work and
+          personal commitments always come first.
+        </p>
+
+        <p class="highlight">
+          Have fun, experiment, learn and share what you discover.
+        </p>
+
+        <p>
+          Whether you contribute occasionally or regularly,
+          your participation is equally welcome.
+        </p>
+      </section>
+
+      <section class="volunteer-section">
+        <h2>How Participation Works</h2>
+
+        <ol class="participation-steps">
+          {steps.map((step, index) => (
+            <li>
+              <span class="step-number">{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="volunteer-section">
+        <h2>What Information We Need</h2>
+
+        <ul class="requirements">
+          <li>Linux distribution and kernel version</li>
+          <li>CPU, GPU and graphics driver information</li>
+          <li>Desktop environment and audio system</li>
+          <li>Game, mod and Proton or Wine versions</li>
+          <li>Observed behavior and reproduction steps</li>
+          <li>Relevant diagnostic logs, when available</li>
+        </ul>
+
+        <p>
+          You do not need to know every technical detail
+          before contacting us. We can help identify the
+          information needed for your testing environment.
+        </p>
+      </section>
+
+      <section class="volunteer-section">
+        <h2>Research Integrity and Privacy</h2>
+
+        <p>
+          Successful and unsuccessful tests are equally
+          valuable. Our objective is to document actual
+          compatibility behavior rather than confirm
+          predetermined conclusions.
+        </p>
+
+        <p>
+          Volunteers should remove personal information,
+          credentials and other sensitive data from
+          diagnostic logs before submitting them.
+          Do not submit copyrighted game files.
+        </p>
+
+        <a
+          class="text-link"
+          href="https://github.com/LinuxModLab/website/blob/main/CONTRIBUTING.md"
+        >
+          Read our contributor guidelines &rarr;
+        </a>
+      </section>
+
+      <section class="volunteer-section">
+        <h2>Volunteer Resources</h2>
+
+        <p>
+          These resources are available to help you get started.
+          Use them whenever you're ready, and don't feel
+          obligated to complete every section.
+        </p>
+
+        <ul class="requirements">
+          <li>
+            <a class="text-link" href="https://github.com/LinuxModLab/website/blob/main/docs/templates/volunteer-intake.md">
+              Volunteer Introduction
+            </a>
+            — Tell us about yourself and your Linux environment.
+          </li>
+
+          <li>
+            <a class="text-link" href="https://github.com/LinuxModLab/website/blob/main/docs/testing/lspdfr-baseline.md">
+              Baseline Testing Guide
+            </a>
+            — Suggested compatibility experiments at your own pace.
+          </li>
+
+          <li>
+            <a class="text-link" href="https://github.com/LinuxModLab/website/blob/main/docs/templates/volunteer-test-results.md">
+              Test Results Template
+            </a>
+            — Share your observations and testing results.
+          </li>
+
+          <li>
+            <a class="text-link" href="https://github.com/LinuxModLab/website/blob/main/docs/templates/research-report.md">
+              Research Report Template
+            </a>
+            — For more detailed technical investigations.
+          </li>
+        </ul>
+
+        <p>
+          These resources are guides, not assignments.
+          Informal observations are always welcome.
+        </p>
+      </section>
+
+
+      <section class="volunteer-section">
+        <h2>Optional System Information Utility</h2>
+
+        <p>
+          Accurate hardware and software information helps us
+          compare results across different Linux configurations.
+          Useful information includes:
+        </p>
+
+        <ul class="requirements">
+          <li>CPU, GPU, motherboard, BIOS and memory</li>
+          <li>Linux distribution, release and kernel version</li>
+          <li>Graphics drivers, OpenGL and Vulkan versions</li>
+          <li>Desktop environment, X11 or Wayland</li>
+          <li>Display resolution and refresh rate</li>
+          <li>Audio subsystem and software versions</li>
+          <li>Steam installation and Proton or Wine versions</li>
+          <li>Game and mod versions, launch options and configuration changes</li>
+        </ul>
+
+        <p>
+          Our free, open-source System Information Utility
+          automatically collects much of this information.
+          No root privileges or programming experience are required.
+          Nothing is automatically uploaded.
+        </p>
+
+        <p class="highlight">
+          Using this utility is entirely optional.
+          Manual system information is equally welcome.
+        </p>
+
+        <p>
+          <a class="text-link"
+             href="https://github.com/LinuxModLab/website/tree/main/tools">
+            System Information Utility — Download and Instructions
+          </a>
+        </p>
+
+        <p class="small-note">
+          Version 0.2.1 — Early preview, tested on Gentoo Linux.
+          Other distributions await validation. Review your report
+          before sharing it. Game-specific settings and mod versions
+          should be provided separately.
+        </p>
+      </section>
+
+      <div class="volunteer-card recruitment-contact">
+        <h2>Become a Volunteer Tester</h2>
+
+        <p>
+          Every documented result helps advance our research.
+          Join us in building an independent, community-driven
+          Linux game mod compatibility knowledge base.
+        </p>
+
+        <a
+          class="contact-button"
+          href="mailto:contact@linuxmodlab.com?subject=Volunteer%20Testing%20Inquiry"
+        >
+          Contact Linux Mod Lab
+        </a>
+
+        <p class="email">contact@linuxmodlab.com</p>
+
+        <p class="small-note">
+          Participation is voluntary. No registration fee
+          or programming experience is required.
+        </p>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .volunteer-page {
+    max-width: 1000px;
+  }
+
+  .eyebrow {
+    color: #59e58c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  h1 {
+    margin: 16px 0 24px;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+  }
+
+  .intro {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #a9b6ae;
+  }
+
+  .highlight {
+    color: #59e58c;
+    font-weight: 700;
+    font-size: 19px;
+    margin: 24px 0 36px;
+  }
+
+  .volunteer-card {
+    background: #151d1a;
+    border: 1px solid #29382f;
+    border-radius: 10px;
+    padding: 32px;
+    margin: 32px 0;
+  }
+
+  .volunteer-card h2 {
+    margin: 12px 0 16px;
+    font-size: clamp(24px, 3vw, 32px);
+  }
+
+  .recruitment-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin: 28px 0;
+    padding: 24px 0;
+    border-top: 1px solid #29382f;
+    border-bottom: 1px solid #29382f;
+  }
+
+  .recruitment-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .recruitment-stats strong {
+    color: #59e58c;
+    font-size: 40px;
+  }
+
+  .recruitment-stats .blue {
+    color: #60a5fa;
+  }
+
+  .recruitment-stats span {
+    color: #a9b6ae;
+    font-size: 14px;
+  }
+
+  .volunteer-section {
+    margin: 44px 0;
+  }
+
+  .volunteer-section h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    margin-bottom: 20px;
+  }
+
+  .volunteer-page p {
+    line-height: 1.8;
+  }
+
+  .requirements {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+  }
+
+  .requirements li {
+    position: relative;
+    padding: 8px 0 8px 30px;
+    color: #f2f5f3;
+  }
+
+  .requirements li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #59e58c;
+    font-weight: bold;
+  }
+
+  .participation-steps {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+  }
+
+  .participation-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    height: 38px;
+    border: 1px solid #59e58c;
+    border-radius: 50%;
+    color: #59e58c;
+    font-weight: bold;
+  }
+
+  .participation-steps h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+  }
+
+  .participation-steps p {
+    margin: 0;
+    color: #a9b6ae;
+  }
+
+  .text-link {
+    color: #59e58c;
+    font-weight: 600;
+  }
+
+  .recruitment-contact {
+    text-align: center;
+  }
+
+  .contact-button {
+    display: inline-block;
+    background: #59e58c;
+    color: #0c1010;
+    padding: 16px 32px;
+    margin: 24px 0 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .contact-button:hover {
+    background: #83f2a9;
+  }
+
+  .email {
+    color: #59e58c;
+    overflow-wrap: anywhere;
+  }
+
+  .small-note {
+    font-size: 13px;
+    color: #a9b6ae;
+  }
+
+  @media (max-width: 600px) {
+    .volunteer-card {
+      padding: 20px;
+    }
+
+    .recruitment-stats {
+      gap: 16px;
+    }
+
+    .contact-button {
+      padding: 14px 20px;
+    }
+  }
+
+  .recruitment-pulse {
+    color: #59e58c;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+    text-align: center;
+    margin: 30px 0;
+    animation: recruitment-glow 2.5s ease-in-out 2;
+  }
+
+  @keyframes recruitment-glow {
+    0%, 100% {
+      text-shadow: 0 0 2px #59e58c;
+    }
+
+    50% {
+      text-shadow:
+        0 0 18px #59e58c,
+        0 0 30px #59e58c88;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .recruitment-pulse {
+      animation: none;
+    }
+  }
+
+</style>

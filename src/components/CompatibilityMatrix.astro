@@ -1,0 +1,136 @@
+---
+interface Distribution {
+  name: string;
+  compatibility: string;
+  researchStatus: string;
+  state: "preliminary" | "verified" | "untested";
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  distributions: Distribution[];
+  note?: string;
+}
+
+const { title, subtitle, distributions, note } = Astro.props;
+---
+
+<section class="compatibility-matrix">
+  <h3>{title}</h3>
+  {subtitle && <p class="subtitle">{subtitle}</p>}
+
+  <div class="table-scroll">
+    <table aria-label={title}>
+      <thead>
+        <tr>
+          <th scope="col">Distribution</th>
+          <th scope="col">Compatibility</th>
+          <th scope="col">Research Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {distributions.map(distro => (
+          <tr class:list={[distro.state]}>
+            <th scope="row">{distro.name}</th>
+            <td class="compatibility">
+              {distro.compatibility}
+            </td>
+            <td class="research-status">
+              {distro.researchStatus}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {note && <p class="matrix-note">{note}</p>}
+</section>
+
+<style>
+  .compatibility-matrix {
+    margin: 24px 0;
+    padding: 28px;
+    background: #151d1a;
+    border: 1px solid #29382f;
+    border-radius: 10px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.5vw, 26px);
+  }
+
+  .subtitle {
+    color: #a9b6ae;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+  }
+
+  thead {
+    background: #1d2922;
+    color: #a9b6ae;
+  }
+
+  th, td {
+    padding: 16px;
+    border-bottom: 1px solid #29382f;
+  }
+
+  tbody th {
+    color: #f2f5f3;
+    font-weight: 600;
+  }
+
+  tbody tr:hover {
+    background: #1a251f;
+  }
+
+  .compatibility {
+    color: #a9b6ae;
+  }
+
+  .preliminary .compatibility {
+    color: #d9a066;
+  }
+
+  .verified .compatibility {
+    color: #59e58c;
+  }
+
+  .research-status {
+    color: #60a5fa;
+  }
+
+  .preliminary .research-status,
+  .verified .research-status {
+    color: #59e58c;
+  }
+
+  .matrix-note {
+    margin-top: 24px;
+    color: #a9b6ae;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .compatibility-matrix {
+      padding: 16px;
+    }
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+interface Milestone {
+  date: string;
+  title: string;
+  description: string;
+  status: "completed" | "active" | "planned";
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  milestones: Milestone[];
+}
+
+const { title, subtitle, milestones } = Astro.props;
+---
+
+<section class="research-timeline">
+  <h3>{title}</h3>
+  {subtitle && <p class="subtitle">{subtitle}</p>}
+
+  <ol class="timeline">
+    {milestones.map(milestone => (
+      <li class:list={["milestone", milestone.status]}>
+        <span class="marker" aria-hidden="true"></span>
+
+        <div class="milestone-content">
+          <span class="date">{milestone.date}</span>
+
+          <span class="status">
+            {milestone.status}
+          </span>
+
+          <h4>{milestone.title}</h4>
+          <p>{milestone.description}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .research-timeline {
+    margin: 24px 0;
+    padding: 28px;
+    background: #151d1a;
+    border: 1px solid #29382f;
+    border-radius: 10px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.5vw, 26px);
+  }
+
+  .subtitle {
+    color: #a9b6ae;
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0 0 0 8px;
+  }
+
+  .milestone {
+    position: relative;
+    margin: 0;
+    padding: 0 0 32px 28px;
+    border-left: 2px solid #29382f;
+    --marker-color: #59e58c;
+  }
+
+  .milestone:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+  }
+
+  .milestone.active {
+    --marker-color: #d9a066;
+  }
+
+  .milestone.planned {
+    --marker-color: #60a5fa;
+  }
+
+  .marker {
+    position: absolute;
+    left: -8px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--marker-color);
+    border-radius: 50%;
+    background: #151d1a;
+    box-sizing: border-box;
+  }
+
+  .date {
+    color: var(--marker-color);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .status {
+    margin-left: 12px;
+    color: #a9b6ae;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  h4 {
+    margin: 8px 0;
+    color: #f2f5f3;
+    font-size: 19px;
+  }
+
+  .milestone-content p {
+    margin: 0;
+    color: #a9b6ae;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .research-timeline {
+      padding: 16px;
+    }
+
+    .milestone {
+      padding-left: 20px;
+    }
+  }
+</style>

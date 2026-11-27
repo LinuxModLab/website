@@ -1,0 +1,116 @@
+---
+interface Item {
+  label: string;
+  value: number;
+  displayValue?: string;
+  color: string;
+}
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  items: Item[];
+  note?: string;
+}
+
+const { title, subtitle, items, note } = Astro.props;
+const maximum = Math.max(1, ...items.map(item => item.value));
+---
+
+<figure class="research-comparison">
+  <h3>{title}</h3>
+  {subtitle && <p class="subtitle">{subtitle}</p>}
+
+  <div class="comparison-items">
+    {items.map(item => (
+      <div class="comparison-item">
+        <div class="comparison-heading">
+          <span>{item.label}</span>
+          <strong style={`color: ${item.color}`}>
+            {item.displayValue ?? item.value}
+          </strong>
+        </div>
+
+        <div class="bar-track" aria-hidden="true">
+          <div
+            class="bar-fill"
+            style={`width: ${item.value / maximum * 100}%; background: ${item.color};`}
+          ></div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {note && <figcaption>{note}</figcaption>}
+</figure>
+
+<style>
+  .research-comparison {
+    margin: 24px 0;
+    padding: 28px;
+    background: #151d1a;
+    border: 1px solid #29382f;
+    border-radius: 10px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.5vw, 26px);
+  }
+
+  .subtitle {
+    color: #a9b6ae;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .comparison-items {
+    display: grid;
+    gap: 24px;
+  }
+
+  .comparison-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .comparison-heading span {
+    font-size: 15px;
+    color: #f2f5f3;
+  }
+
+  .comparison-heading strong {
+    font-size: 28px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar-track {
+    height: 24px;
+    background: #26332c;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  figcaption {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #29382f;
+    color: #a9b6ae;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .research-comparison {
+      padding: 16px;
+    }
+  }
+</style>

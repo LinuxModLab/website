@@ -1,4 +1,10 @@
 ---
+import CompatibilityMatrix from "../../components/CompatibilityMatrix.astro";
+import ResearchTimeline from "../../components/ResearchTimeline.astro";
+import ResearchComparison from "../../components/ResearchComparison.astro";
+import ResearchChart from "../../components/ResearchChart.astro";
+import runtimeData from "../../data/lspdfr-runtime-2026-11-26.json";
+import ResearchStats from "../../components/ResearchStats.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
@@ -47,24 +53,210 @@ const researchReports = (await getCollection("research"))
           <span>LSPDFR</span>
         </div>
             </article>
-            <section class="compatibility-section">
-  <h2>Current Compatibility Status</h2>
 
-  <p><strong>Research Status:</strong> Active</p>
-  <p><strong>Compatibility:</strong> Partially functional</p>
+    <ResearchStats
+      title="Latest Runtime Stability Assessment"
+      subtitle="November 26, 2026 — Gentoo Linux"
+      stats={[
+        { value: "1h 51m", label: "Game process observation" },
+        { value: "0", label: "Reported crashes" },
+        { value: "1,375", label: "Resource samples" },
+        { value: "1", label: "Maximum DirectSound mixer threads" },
+      ]}
+      note="Preliminary findings from a single extended session. Independent verification pending."
+    />
 
-  <p>
-    GTA V Legacy, RAGE Plugin Hook, and LSPDFR have
-    successfully launched in previous Linux testing
-    configurations. However, disappearing police radio
-    audio and intermittent runtime crashes remain unresolved.
-  </p>
 
-  <p>
-    These findings represent experimental testing and
-    should not be interpreted as a verified stable configuration.
-  </p>
-</section>
+    <ResearchComparison
+      title="DirectSound Mixer Thread Comparison"
+      subtitle="Historical and current runtime observations"
+      items={[
+        {
+          label: "Historical GE-Proton testing",
+          value: 115,
+          displayValue: "~115",
+          color: "#d9a066",
+        },
+        {
+          label: "November 26 — Proton Experimental",
+          value: 1,
+          color: "#59e58c",
+        },
+      ]}
+      note="Observations from different testing configurations. Multiple software components changed between sessions. This is not a controlled comparison, and the cause of the observed improvement has not been established."
+    />
+
+    <ResearchChart
+      title="Audio Subsystem Resource Behavior"
+      subtitle="November 26, 2026 — File descriptor counts, five-minute averages"
+      labels={runtimeData.intervals.map(entry => entry.time)}
+      series={[
+        {
+          label: "PipeWire",
+          color: "#59e58c",
+          values: runtimeData.intervals.map(entry => entry.pipewire_fd),
+        },
+        {
+          label: "PipeWire-Pulse",
+          color: "#60a5fa",
+          values: runtimeData.intervals.map(entry => entry.pulse_fd),
+        },
+        {
+          label: "WirePlumber",
+          color: "#b7a1e8",
+          values: runtimeData.intervals.map(entry => entry.wireplumber_fd),
+        },
+      ]}
+      unit="file descriptors"
+      note="Distinct resource plateaus were observed rather than continuous accumulation. First and last sampling intervals are partial. The causes of resource changes remain undetermined."
+    />
+
+    <section class="compatibility-section">
+      <h2>Current Compatibility Status</h2>
+
+      <p>
+        <strong>Research Status:</strong>
+        <strong style="color: #59e58c;">Active</strong>
+      </p>
+
+      <p>
+        <strong>Compatibility:</strong>
+        <strong style="color: #d9a066;">
+          Playable with limitations — preliminary
+        </strong>
+      </p>
+
+      <p style="color: #a9b6ae; font-size: 14px;">
+        Last assessed: November 26, 2026
+      </p>
+
+      <p>
+        GTA V Legacy, RAGE Plugin Hook and LSPDFR demonstrated
+        improved runtime behavior under Proton Experimental
+        on Gentoo Linux during an extended testing session.
+      </p>
+
+      <div style="margin: 24px 0; border-top: 1px solid #29382f;"></div>
+
+      <h3 style="color: #59e58c;">Observed Improvements</h3>
+
+      <ul style="padding-left: 24px; line-height: 1.8;">
+        <li>Approximately 111 minutes of game process observation without reported crashes.</li>
+        <li>No observed accumulation of DirectSound mixer threads.</li>
+        <li>Intermittent scanner audio recovered without restarting the game or plugins.</li>
+        <li>Audio subsystem resources exhibited distinct plateaus rather than continuous accumulation.</li>
+      </ul>
+
+      <div style="margin: 24px 0; border-top: 1px solid #29382f;"></div>
+
+      <h3 style="color: #d9a066;">Remaining Limitations</h3>
+
+      <ul style="padding-left: 24px; line-height: 1.8;">
+        <li>Intermittent scanner audio failures remain unresolved.</li>
+        <li>Pursuit menu rendering issues remain under investigation.</li>
+        <li>Long-term stability and repeatability have not been established.</li>
+        <li>Independent cross-distribution verification is pending.</li>
+      </ul>
+
+      <div style="margin: 24px 0; border-top: 1px solid #29382f;"></div>
+
+      <p style="color: #a9b6ae; font-size: 14px;">
+        These findings are preliminary and specific to the tested
+        configuration. The underlying cause of the observed
+        improvements has not been established.
+      </p>
+    </section>
+
+    <CompatibilityMatrix
+      title="Linux Distribution Compatibility"
+      subtitle="GTA V Legacy / RAGE Plugin Hook / LSPDFR"
+      distributions={[
+        {
+          name: "Gentoo",
+          compatibility: "Playable with limitations — preliminary",
+          researchStatus: "Active research",
+          state: "preliminary",
+        },
+        ...[
+          "Arch Linux",
+          "Fedora",
+          "Ubuntu",
+          "Linux Mint",
+          "Bazzite",
+          "Debian",
+          "openSUSE",
+        ].map(name => ({
+          name,
+          compatibility: "Not yet assessed",
+          researchStatus: "Testers needed",
+          state: "untested" as const,
+        })),
+      ]}
+      note="Assessments reflect documented Linux Mod Lab testing of specific configurations. Untested distributions should not be interpreted as incompatible. Volunteers using other Linux distributions are also welcome."
+    />
+
+    <div style="margin: 24px 0 40px; text-align: center;">
+      <h3>Help Expand Our Compatibility Research</h3>
+
+      <p style="color: #a9b6ae; margin: 16px 0;">
+        We are recruiting volunteer testers across Linux
+        distributions. No programming experience is required.
+      </p>
+
+      <a class="button" href="/volunteer/">
+        Become a Volunteer Tester →
+      </a>
+    </div>
+
+    <ResearchTimeline
+      title="Research Timeline"
+      subtitle="GTA V Legacy / LSPDFR Compatibility Investigation"
+      milestones={[
+        {
+          date: "September 2026",
+          title: "Initial Compatibility Testing",
+          description: "Successfully launched GTA V Legacy, RAGE Plugin Hook and LSPDFR under Linux. Persistent scanner audio loss and intermittent runtime crashes were identified.",
+          status: "completed",
+        },
+        {
+          date: "September–October 2026",
+          title: "DirectSound Investigation",
+          description: "Investigated mixer thread accumulation, audio buffer lifecycle, device reference counting and Wine audio resource behavior.",
+          status: "completed",
+        },
+        {
+          date: "October–November 2026",
+          title: "Software Environment Changes",
+          description: "Recorded updates to PipeWire, WirePlumber, Mesa and Proton. The individual effects of these updates on compatibility have not been isolated.",
+          status: "completed",
+        },
+        {
+          date: "November 15, 2026",
+          title: "Developer Outreach",
+          description: "Contacted the Wine developer community regarding observed audio compatibility issues and research findings.",
+          status: "completed",
+        },
+        {
+          date: "November 26, 2026",
+          title: "Extended Runtime Assessment",
+          description: "Recorded approximately 111 minutes of game process observation with no reported crashes, intermittent scanner audio recovery and a maximum of one observed DirectSound mixer thread.",
+          status: "completed",
+        },
+        {
+          date: "November 2026 — Present",
+          title: "Stability and Repeatability Investigation",
+          description: "Investigating remaining intermittent audio failures, validating runtime stability and establishing a repeatable reference configuration.",
+          status: "active",
+        },
+        {
+          date: "Upcoming",
+          title: "Independent Cross-Distribution Testing",
+          description: "Recruit community volunteers to evaluate compatibility across Linux distributions, hardware configurations and desktop environments using standardized research procedures.",
+          status: "planned",
+        },
+      ]}
+    />
+
 
       {researchReports.length > 0 && (
         <div class="research-section">
