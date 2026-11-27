@@ -78,7 +78,7 @@ a {
   }
 
   .hero {
-    padding: 150px 0 170px;
+    padding: 150px 0 40px;
     background:
       radial-gradient(
         ellipse at 80% 30%,
@@ -262,7 +262,7 @@ a {
     }
 
     .hero {
-      padding: 90px 0 110px;
+      padding: 90px 0 25px;
     }
 
     h1 {
