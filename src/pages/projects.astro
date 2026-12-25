@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Projects | Linux Mod Lab"
-  description="Explore Linux Mod Lab's game-modding compatibility research, open-source development, and community projects."
+  description="Explore Linux Mod Lab's modern game modding, legacy gaming compatibility research, and open-source development projects."
 >
   <section class="section">
     <div class="container">
@@ -14,8 +14,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <p>
           Exploring compatibility challenges, developing open-source
-          solutions, and expanding what's possible for game modding
-          on Linux.
+          solutions, and expanding what's possible for modern game modding
+          and legacy gaming on Linux.
         </p>
       </div>
 
@@ -49,6 +49,39 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <span>LSPDFR</span>
         </div>
       </article>
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-category">LEGACY GAMING COMPATIBILITY</span>
+          <span class="status">● ACTIVE RESEARCH</span>
+        </div>
+
+        <h3>
+          <a href="/projects/hoyle/">
+            Hoyle Games on Linux
+          </a>
+        </h3>
+
+        <p>
+          Investigating the installation, compatibility, multimedia
+          behavior, and runtime stability of classic Hoyle games
+          under Linux using Wine.
+        </p>
+
+        <p>
+          This research focuses on preserving access to older games
+          and developing portable, open-source installation solutions
+          for users transitioning to Linux.
+        </p>
+
+        <div class="project-tags">
+          <span>Gentoo</span>
+          <span>Linux Mint</span>
+          <span>Wine</span>
+          <span>Legacy Gaming</span>
+          <span>Software Preservation</span>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -57,6 +90,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       max-width: 760px;
       color: #a9b6ae;
       font-size: 18px;
+    }
+
+    .project-card + .project-card {
+      margin-top: 25px;
     }
 
     .project-card p {

@@ -1,0 +1,207 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const researchReports = (await getCollection("research"))
+  .filter((report) => report.data.project === "hoyle")
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout
+  title="Hoyle Games on Linux | Linux Mod Lab"
+  description="Research into legacy Hoyle game compatibility, Wine, and open-source installation solutions for Linux."
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="label">LEGACY GAMING COMPATIBILITY</span>
+        <h1>Hoyle Games on Linux<span>.</span></h1>
+
+        <p>
+          Investigating compatibility and preserving access to
+          classic Hoyle games through Linux compatibility layers.
+        </p>
+      </div>
+
+      <article class="project-card">
+        <div class="project-top">
+          <span class="project-category">COMPATIBILITY RESEARCH</span>
+          <span class="status">● ACTIVE RESEARCH</span>
+        </div>
+
+        <h2>Project Overview</h2>
+
+        <p>
+          This project investigates the installation, compatibility,
+          multimedia behavior, and runtime stability of classic
+          Hoyle games under Linux using Wine.
+        </p>
+
+        <p>
+          Our goal is to develop reproducible installation
+          procedures and portable, open-source tools that help
+          users continue enjoying their legitimately owned games.
+        </p>
+
+        <div class="project-tags">
+          <span>Gentoo</span>
+          <span>Linux Mint</span>
+          <span>Wine</span>
+          <span>Legacy Gaming</span>
+          <span>Software Preservation</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <h2>Why We're Testing These Games</h2>
+
+        <p>
+          With the end of standard support for Windows 10,
+          many computer users are exploring Linux as an
+          alternative to replacing otherwise capable hardware.
+        </p>
+
+        <p>
+          However, migrating to a new operating system can
+          present challenges when users have favorite games
+          and applications that are no longer actively supported.
+        </p>
+
+        <p>
+          Our Hoyle compatibility research began with a practical
+          challenge: helping family members transition to Linux
+          while preserving access to the classic Windows games
+          they have enjoyed for years.
+        </p>
+
+        <p>
+          Through systematic testing, troubleshooting, and
+          installer development, we hope to identify reproducible
+          solutions that benefit others facing similar challenges.
+        </p>
+
+        <p>
+          We believe that older games deserve attention alongside
+          modern titles. A game's age should not determine whether
+          it remains accessible to the people who enjoy it.
+        </p>
+      </article>
+
+      <article class="project-card">
+        <h2>Research Objectives</h2>
+
+        <ul>
+          <li>Investigate legacy Windows installation procedures.</li>
+          <li>Identify Wine compatibility barriers.</li>
+          <li>Investigate legacy multimedia and codec dependencies.</li>
+          <li>Develop reproducible installation procedures.</li>
+          <li>Develop portable, open-source installation tools.</li>
+          <li>Validate compatibility across Linux distributions.</li>
+          <li>Document successful and unsuccessful experiments.</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <h2>Titles Under Investigation</h2>
+
+        <ul>
+          <li>Hoyle Card Games 2005</li>
+          <li>Hoyle Board Games 5</li>
+          <li>Hoyle Word Games 3</li>
+        </ul>
+
+        <p>
+          Individual compatibility assessments will be published
+          as testing results are documented and reviewed.
+        </p>
+      </article>
+
+      <article class="project-card">
+        <h2>Software Preservation and Ownership</h2>
+
+        <p>
+          Linux Mod Lab focuses on compatibility research and
+          open-source solutions. Our objective is to enable users
+          to install and play games they legitimately own,
+          without redistributing proprietary game assets.
+        </p>
+      </article>
+
+      {researchReports.length > 0 && (
+        <div class="research-section">
+          <h2>Research Reports</h2>
+
+          {researchReports.map((report) => (
+            <article class="project-card">
+              <div class="project-top">
+                <span class="project-category">
+                  TECHNICAL RESEARCH
+                </span>
+                <span class="status">
+                  {report.data.status.toUpperCase()}
+                </span>
+              </div>
+
+              <h3>
+                <a href={`/research/${report.id}/`}>
+                  {report.data.title}
+                </a>
+              </h3>
+
+              <p>{report.data.description}</p>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <div class="volunteer-cta">
+        <h3>Help Expand Our Compatibility Research</h3>
+
+        <p>
+          We welcome volunteer testers across Linux distributions.
+          No programming experience is required.
+        </p>
+
+        <a class="button" href="/volunteer/">
+          Become a Volunteer Tester →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .project-card {
+      margin-bottom: 25px;
+    }
+
+    .project-card p,
+    .project-card li {
+      line-height: 1.8;
+    }
+
+    .project-card ul {
+      padding-left: 24px;
+    }
+
+    .project-card h3 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .project-card h3 a:hover,
+    .project-card h3 a:focus-visible {
+      color: #59e58c;
+      text-decoration: underline;
+    }
+
+    .volunteer-cta {
+      margin: 40px 0;
+      text-align: center;
+    }
+
+    .volunteer-cta p {
+      color: #a9b6ae;
+      margin: 16px 0;
+    }
+  </style>
+</BaseLayout>

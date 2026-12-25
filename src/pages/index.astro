@@ -4,10 +4,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const siteName = "Linux Mod Lab";
 ---
 
-<BaseLayout title={`${siteName} | Open-Source Game Modding`}>
+<BaseLayout title={`${siteName} | Open-Source Gaming Compatibility`}>
       <section class="hero">
         <div class="container">
-          <div class="eyebrow">OPEN SOURCE • LINUX • GAME MODDING</div>
+          <div class="eyebrow">OPEN SOURCE • LINUX • GAMING COMPATIBILITY</div>
 
           <h1>
             Breaking<br />
@@ -16,7 +16,8 @@ const siteName = "Linux Mod Lab";
 
           <p>
             Exploring what's possible when Linux gaming,
-            modding, and open-source development come together.
+            modern game modding, legacy gaming compatibility,
+            and open-source development come together.
           </p>
 
           <a class="button" href="/projects">Explore Our Projects →</a>
@@ -36,7 +37,11 @@ const siteName = "Linux Mod Lab";
               <span class="status">● ACTIVE RESEARCH</span>
             </div>
 
-            <h3>GTA V Legacy / LSPDFR on Linux</h3>
+            <h3>
+              <a href="/projects/gta-v-lspdfr/">
+                GTA V Legacy / LSPDFR on Linux
+              </a>
+            </h3>
 
             <p>
               Investigating RAGE Plugin Hook, LSPDFR, Proton,
@@ -51,6 +56,34 @@ const siteName = "Linux Mod Lab";
               <span>LSPDFR</span>
             </div>
           </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-category">LEGACY GAMING COMPATIBILITY</span>
+              <span class="status">● ACTIVE RESEARCH</span>
+            </div>
+
+            <h3>
+              <a href="/projects/hoyle/">
+                Hoyle Games on Linux
+              </a>
+            </h3>
+
+            <p>
+              Investigating classic Hoyle game compatibility
+              under Wine and developing open-source installation
+              solutions to help users preserve access to their
+              favorite games when transitioning to Linux.
+            </p>
+
+            <div class="project-tags">
+              <span>Gentoo</span>
+              <span>Linux Mint</span>
+              <span>Wine</span>
+              <span>Legacy Gaming</span>
+              <span>Software Preservation</span>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -60,9 +93,10 @@ const siteName = "Linux Mod Lab";
           <h2>Built for the Linux community.</h2>
 
           <p>
-            Linux Mod Lab is an independent project dedicated to
-            exploring game modifications, documenting compatibility
-            challenges, and sharing reproducible solutions.
+            Linux Mod Lab is an independent, open-source initiative
+            dedicated to exploring modern game modifications,
+            preserving access to classic games, documenting compatibility
+            challenges, and developing reproducible solutions.
           </p>
 
           <p>
@@ -80,13 +114,15 @@ const siteName = "Linux Mod Lab";
 
           <p>
             Linux Mod Lab is recruiting volunteer testers to help
-            investigate game modification compatibility across Linux
-            distributions and hardware configurations.
+            investigate modern game modding and legacy gaming
+            compatibility across Linux distributions and hardware
+            configurations.
           </p>
 
           <p>
-            Linux gamers, developers, enthusiasts and modders
-            are welcome. No programming experience is required.
+            Linux gamers, developers, enthusiasts, modders,
+            and fans of classic games are welcome.
+            No programming experience is required.
           </p>
 
           <a class="button" href="/volunteer/">
@@ -95,4 +131,21 @@ const siteName = "Linux Mod Lab";
         </div>
       </section>
 
+  <style>
+    .project-card + .project-card {
+      margin-top: 25px;
+    }
+
+    .project-card h3 a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .project-card h3 a:hover,
+    .project-card h3 a:focus-visible {
+      color: #59e58c;
+      text-decoration: underline;
+    }
+  </style>
 </BaseLayout>
