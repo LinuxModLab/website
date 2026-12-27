@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="404 — Page Not Found | Linux Mod Lab"
+  description="Find Linux Mod Lab projects, compatibility reports, and research."
+  noindex
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="label">ERROR 404</span>
+        <h1>Page not found</h1>
+        <p><code>No such file or directory</code></p>
+        <p>The page may have moved. Explore our projects or browse the latest Linux compatibility reports.</p>
+      </div>
+      <nav aria-label="Find another page" class="recovery">
+        <a class="button" href="/">Return home</a>
+        <a class="text-link" href="/projects/">Explore projects</a>
+        <a class="text-link" href="/research/">Browse research</a>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .recovery {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+</style>

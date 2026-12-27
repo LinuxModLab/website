@@ -6,12 +6,19 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
+  noindex = false,
   description = "Linux Mod Lab explores game modding, compatibility, and open-source solutions for Linux.",
 } = Astro.props;
+
+const path = Astro.url.pathname;
+const canonical = noindex
+  ? undefined
+  : new URL(path.endsWith("/") ? path : path + "/", Astro.site);
 ---
 
 <!doctype html>
@@ -21,6 +28,11 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
     <title>{title}</title>
   </head>
 
