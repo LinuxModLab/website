@@ -19,6 +19,10 @@ const path = Astro.url.pathname;
 const canonical = noindex
   ? undefined
   : new URL(path.endsWith("/") ? path : path + "/", Astro.site);
+
+const socialImage = new URL("/images/lml-social-v1.jpg", Astro.site);
+const socialAlt = "Linux Mod Lab — Breaking compatibility barriers. Tux with a green game controller.";
+const isArticle = /^\/research\/[^/]+\/$/.test(canonical?.pathname ?? "");
 ---
 
 <!doctype html>
@@ -32,6 +36,25 @@ const canonical = noindex
       <meta name="robots" content="noindex" />
     ) : (
       <link rel="canonical" href={canonical} />
+    )}
+    {canonical && (
+      <Fragment>
+        <meta property="og:site_name" content="Linux Mod Lab" />
+        <meta property="og:type" content={isArticle ? "article" : "website"} />
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={socialImage.href} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={socialAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={socialImage.href} />
+        <meta name="twitter:image:alt" content={socialAlt} />
+      </Fragment>
     )}
     <title>{title}</title>
   </head>
