@@ -1,17 +1,20 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import StructuredData from "../components/StructuredData.astro";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  articleHeadline?: string;
 }
 
 const {
   title,
   noindex = false,
+  articleHeadline,
   description = "Linux Mod Lab explores game modding, compatibility, and open-source solutions for Linux.",
 } = Astro.props;
 
@@ -22,7 +25,6 @@ const canonical = noindex
 
 const socialImage = new URL("/images/lml-social-v1.jpg", Astro.site);
 const socialAlt = "Linux Mod Lab — Breaking compatibility barriers. Tux with a green game controller.";
-const isArticle = /^\/research\/[^/]+\/$/.test(canonical?.pathname ?? "");
 ---
 
 <!doctype html>
@@ -39,8 +41,14 @@ const isArticle = /^\/research\/[^/]+\/$/.test(canonical?.pathname ?? "");
     )}
     {canonical && (
       <Fragment>
+        <StructuredData
+          canonical={canonical}
+          title={title}
+          description={description}
+          headline={articleHeadline}
+        />
         <meta property="og:site_name" content="Linux Mod Lab" />
-        <meta property="og:type" content={isArticle ? "article" : "website"} />
+        <meta property="og:type" content={articleHeadline ? "article" : "website"} />
         <meta property="og:url" content={canonical.href} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />

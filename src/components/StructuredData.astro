@@ -1,0 +1,54 @@
+---
+interface Props {
+  canonical: URL;
+  title: string;
+  description: string;
+  headline?: string;
+}
+
+const { canonical, title, description, headline } = Astro.props;
+const root = new URL("/", canonical).href;
+const organization = {
+  "@type": "Organization",
+  "@id": root + "#organization",
+  name: "Linux Mod Lab",
+  url: root,
+  logo: new URL("/images/lml-logo-trimmed.png", root).href,
+};
+const publisher = { "@id": organization["@id"] };
+const website = {
+  "@type": "WebSite",
+  "@id": root + "#website",
+  name: organization.name,
+  url: root,
+  publisher,
+};
+const page = {
+  "@type": "WebPage",
+  "@id": canonical.href + "#webpage",
+  url: canonical.href,
+  name: title,
+  description,
+  isPartOf: { "@id": website["@id"] },
+  inLanguage: "en",
+};
+const article = headline && {
+  "@type": "Article",
+  "@id": canonical.href + "#article",
+  url: canonical.href,
+  headline,
+  description,
+  inLanguage: "en",
+  mainEntityOfPage: { "@id": page["@id"] },
+  publisher,
+};
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [organization, website, page, ...(article ? [article] : [])],
+};
+
+// Keep text such as a literal closing script tag inside the JSON string.
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" is:inline set:html={json} />
