@@ -1,6 +1,6 @@
 ---
-title: "Hoyle Card Games 2005: Wine Compatibility Investigation"
-description: "Investigating a Cinepak-related startup failure, developing a guided compatibility workaround, and validating legacy game functionality on Gentoo and Linux Mint."
+title: "Hoyle Card Games 2005 on Linux: Wine Startup Fix"
+description: "If the intro crashes, disable Wine’s Cinepak decoder for the first launch, then turn off the opening movie. We tested this workaround on Linux Mint."
 date: 2026-12-25
 status: investigating
 project: hoyle

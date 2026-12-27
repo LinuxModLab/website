@@ -1,6 +1,6 @@
 ---
-title: "LSPDFR Compatibility Research: Extended Runtime and Audio Stability Assessment"
-description: "Preliminary improvements in runtime stability, DirectSound resource behavior, and scanner audio recovery under Proton Experimental."
+title: "LSPDFR on Proton Experimental: A 111-Minute Test"
+description: "GTA V Legacy ran for 111 minutes on Gentoo without a reported crash. LSPDFR scanner audio cut out intermittently and returned without a restart."
 date: 2026-11-27
 status: investigating
 project: gta-v-lspdfr

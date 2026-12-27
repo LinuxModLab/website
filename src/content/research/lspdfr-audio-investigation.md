@@ -1,6 +1,6 @@
 ---
-title: "LSPDFR Audio Compatibility Investigation"
-description: "Research into police radio audio behavior under Proton and Wine."
+title: "LSPDFR Police Radio Cuts Out on Linux"
+description: "In GTA V Legacy under Proton, police radio voices can go silent while other sounds continue. We’re investigating the cause and have no confirmed fix."
 date: 2026-11-07
 status: investigating
 project: gta-v-lspdfr

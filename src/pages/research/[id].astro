@@ -7,11 +7,18 @@ export async function getStaticPaths() {
 
   return reports.map((report) => ({
     params: { id: report.id },
-    props: { report },
+    props: {
+      report,
+      related: reports
+        .filter((other) => other.id !== report.id && other.data.project === report.data.project)
+        .sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id))
+        .slice(0, 3)
+        .map((other) => ({ id: other.id, title: other.data.title })),
+    },
   }));
 }
 
-const { report } = Astro.props;
+const { report, related } = Astro.props;
 const { Content } = await render(report);
 ---
 
@@ -30,13 +37,88 @@ const { Content } = await render(report);
       </div>
 
       <article class="project-card research-article">
-  <Content />
-</article>
+        <Content />
+      </article>
+
+      <nav class="report-links" aria-label="Research navigation">
+        {related.length > 0 && (
+          <div>
+            <h2>Related research</h2>
+            <ul>
+              {related.map(({ id, title }) => (
+                <li><a href={`/research/${id}/`}>{title}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <a href="/research/">View all research →</a>
+      </nav>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .section-heading h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    margin-block: 1rem;
+  }
+
+  .section-heading p {
+    max-width: 75ch;
+    font-size: 1.125rem;
+    color: #c4d1c9;
+  }
+
+  .research-article {
+    overflow-wrap: anywhere;
+  }
+
+  .research-article :global(pre),
+  .research-article :global(table) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  @media (max-width: 700px) {
+    .research-article :global(table) {
+      display: block;
+    }
+  }
+
+  .report-links {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .report-links h2 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+
+  .report-links ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  .report-links li + li {
+    margin-top: 0.5rem;
+  }
+
+  .report-links a {
+    color: #59e58c;
+    font-size: 1rem;
+  }
+
+  .report-links a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   .byline {
     margin-block: 0.75rem;
     font-size: 0.95rem;

@@ -257,8 +257,9 @@ a {
       display: none;
     }
 
-    nav {
-      gap: 18px;
+    .site-header nav {
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
     }
 
     .hero {

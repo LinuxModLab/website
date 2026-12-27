@@ -1,6 +1,6 @@
 ---
-title: "Hoyle Word Games 3: Wine Compatibility Investigation"
-description: "Investigating legacy game installation, reusable Wine compatibility techniques, virtual CD-ROM integration, and desktop compatibility on Linux."
+title: "Hoyle Word Games 3 on Linux Mint with Wine"
+description: "Hoyle Word Games 3 launched and ran on Linux Mint. We’re still investigating cursor behavior and how the desktop recovers after fullscreen play."
 date: 2026-12-25
 status: investigating
 project: hoyle

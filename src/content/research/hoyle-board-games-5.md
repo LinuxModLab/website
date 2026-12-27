@@ -1,6 +1,6 @@
 ---
-title: "Hoyle Board Games 5: Wine Compatibility Investigation"
-description: "Investigating legacy game resource discovery, virtual CD-ROM integration, FaceMaker compatibility, and installation solutions for Linux."
+title: "Hoyle Board Games 5 on Linux: Using a Virtual CD-ROM"
+description: "We mapped the original disc files to a virtual CD-ROM in Wine. Gameplay, FaceMaker and fullscreen mode worked in our Linux Mint test."
 date: 2026-12-25
 status: investigating
 project: hoyle
