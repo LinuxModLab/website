@@ -25,6 +25,7 @@ const { Content } = await render(report);
       <div class="section-heading">
         <span class="label">LINUX MOD LAB RESEARCH</span>
         <h1>{report.data.title}</h1>
+        <div class="byline">By <a href="/about/" rel="author">Linux Mod Lab</a></div>
         <p>{report.data.description}</p>
       </div>
 
@@ -34,3 +35,15 @@ const { Content } = await render(report);
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .byline {
+    margin-block: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .byline a {
+    color: #59e58c;
+    text-underline-offset: 0.2em;
+  }
+</style>
